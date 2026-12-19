@@ -2,15 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import {
-  SiSelenium, SiJavascript, SiPostman, SiGit, SiJira, SiJenkins, SiCucumber, SiMysql, SiGithub, SiGmail
+  SiSelenium, SiPostman, SiGithub, SiGmail
 } from 'react-icons/si';
 import {
   HiCode, HiCog, HiAcademicCap, HiBadgeCheck, HiMail,
   HiPhone, HiLocationMarker, HiChevronDown, HiMenu, HiX, HiExternalLink,
-  HiDownload, HiSparkles, HiShieldCheck, HiDatabase, HiGlobe, HiDeviceMobile
+  HiDownload, HiSparkles, HiShieldCheck, HiGlobe
 } from 'react-icons/hi';
 import {
-  FaRocket, FaUsers, FaCheckCircle, FaCertificate, FaLaptopCode, FaServer, FaCloud, FaLinkedin, FaJava, FaBug
+  FaRocket, FaUsers, FaCheckCircle, FaCertificate, FaLaptopCode, FaServer, FaLinkedin, FaBug
 } from 'react-icons/fa';
 
 const NAV_ITEMS = [
@@ -41,10 +41,17 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Email',
-    href: 'mailto:Spuri4867@gmail.com',
+    href: 'mailto:spuri4867@gmail.com',
     icon: SiGmail,
     accent: 'from-rose-500 to-red-500',
     hover: 'hover:bg-red-500/10 hover:border-red-400/40',
+  },
+  {
+    name: 'Portfolio',
+    href: 'https://shubhampuri-portfolio.vercel.app',
+    icon: HiGlobe,
+    accent: 'from-indigo-500 to-cyan-500',
+    hover: 'hover:bg-indigo-500/10 hover:border-indigo-400/40',
   },
 ];
 
@@ -614,7 +621,7 @@ const Navigation = ({ activeSection }: { activeSection: string }) => {
               );
             })}
             <motion.a
-              href="https://drive.google.com/file/d/1WlNGvQDUyY1bX_0yn5COFzGCPTnTZWqu/view?usp=sharing"
+              href="https://drive.google.com/file/d/10hc4WItwHbPHBNnOtPE6ijYJpHSD-8-Z/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
@@ -670,11 +677,11 @@ const HeroSection = () => {
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   const titles = [
-    'Automation QA Engineer',
-    'SDET Professional',
-    'ISTQB Certified',
-    'Framework Architect',
-    'Quality Champion'
+    'SDET',
+    'QA Automation Engineer',
+    'Playwright · Python',
+    'Selenium · Java',
+    'ISTQB CTFL'
   ];
   const [currentTitle, setCurrentTitle] = useState(0);
 
@@ -686,7 +693,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden">
+    <section id="home" className="min-h-screen pt-28 relative flex items-center justify-center overflow-hidden">
       {/* Hero Gradient Background */}
       <div className="absolute inset-0 hero-gradient" />
 
@@ -738,8 +745,7 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-lg text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0"
             >
-              Crafting reliable, accessible, and scalable quality solutions with 3+ years of
-              automation-first testing expertise across web, mobile, and API platforms.
+              SDET with 4.8+ years of experience automating regression testing for enterprise web and REST API platforms across building automation and healthcare/pharma.
             </motion.p>
 
             <motion.div
@@ -758,12 +764,10 @@ const HeroSection = () => {
                 Get In Touch
               </motion.button>
               <motion.a
-                href="https://drive.google.com/file/d/1WlNGvQDUyY1bX_0yn5COFzGCPTnTZWqu/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/Shubham_Puri_SDET_QA_Resume.pdf"
+                download="Shubham_Puri_SDET_QA_Resume.pdf"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 className="px-8 py-4 glass rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-white/10 transition-all duration-300"
               >
                 <HiDownload className="text-xl" />
@@ -785,7 +789,7 @@ const HeroSection = () => {
                 className="w-12 h-12 glass rounded-xl flex items-center justify-center hover:bg-white/10 transition-all duration-300">
                 <SiGithub className="text-xl" />
               </a>
-              <a href="mailto:Spuri4867@gmail.com"
+              <a href="mailto:spuri4867@gmail.com"
                 className="w-12 h-12 glass rounded-xl flex items-center justify-center hover:bg-red-600/20 hover:border-red-500/50 transition-all duration-300">
                 <SiGmail className="text-xl" />
               </a>
@@ -851,13 +855,14 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
+          className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6 mt-16"
         >
           {[
-            { number: '3+', label: 'Years Experience' },
-            { number: '300+', label: 'Test Cases Managed' },
-            { number: '40%', label: 'Effort Reduced' },
-            { number: '90%', label: 'Defect Resolution' }
+            { number: '4.8+', label: 'Years in QA Automation' },
+            { number: '40%', label: 'Manual Regression Effort Cut' },
+            { number: '200+', label: 'UI, API & Integration Scenarios' },
+            { number: '300+', label: 'Defects Identified & Verified' },
+            { number: '6+', label: 'Releases Signed Off' }
           ].map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -903,10 +908,10 @@ const AboutSection = () => {
   const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
 
   const highlights = [
-    { icon: FaRocket, title: 'Automation First', desc: 'Building scalable test frameworks' },
-    { icon: HiShieldCheck, title: 'Quality Focused', desc: 'Reliability & accessibility champion' },
-    { icon: FaUsers, title: 'Team Leadership', desc: 'Mentored 5+ QA engineers' },
-    { icon: FaLaptopCode, title: 'CI/CD Expert', desc: 'Streamlined release pipelines' }
+    { icon: FaRocket, title: 'Automation Migration', desc: 'Selenium regression to Playwright' },
+    { icon: HiShieldCheck, title: 'AI-Assisted QA', desc: 'Claude, RAG and read-only MCP tools' },
+    { icon: FaUsers, title: 'Team Enablement', desc: 'Mentoring and knowledge sharing' },
+    { icon: FaLaptopCode, title: 'Release Ownership', desc: 'Quality gates and go/no-go sign-off' }
   ];
 
   return (
@@ -935,15 +940,14 @@ const AboutSection = () => {
           >
             <div className="space-y-6">
               <p className="text-lg text-slate-300 leading-relaxed">
-                ISTQB-certified Automation QA Engineer with <span className="text-indigo-400 font-semibold">4.1+ years of experience</span>
-                 delivering automation-first quality solutions for web, mobile, and API-driven applications.
+                SDET with <span className="text-indigo-400 font-semibold">4.8+ years of experience</span>
+                automating regression testing for enterprise web and REST API platforms across building automation and healthcare/pharma.
               </p>
               <p className="text-lg text-slate-300 leading-relaxed">
-                Strong in building <span className="text-purple-400 font-semibold">scalable test frameworks</span>, enabling CI/CD pipelines,
-                and leveraging AI-driven testing with a focus on reliability, accessibility, and release stability.
+                Migrated Selenium regression suites to Playwright, built a Jenkins quality gate that cut manual regression effort by 40%, and shipped a Claude + MCP QA assistant.
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
-                {['Java', 'JavaScript', 'Selenium', 'Playwright', 'TestNG', 'Postman', 'Jenkins'].map((tech) => (
+                {['Playwright', 'Python', 'Pytest', 'Selenium WebDriver', 'Java', 'REST Assured', 'Jenkins', 'Claude + MCP'].map((tech) => (
                   <span key={tech} className="px-4 py-2 glass rounded-lg text-sm text-indigo-300 hover:bg-indigo-500/20 transition-all duration-300 cursor-default">
                     {tech}
                   </span>
@@ -992,33 +996,34 @@ const ExperienceSection = () => {
 
   const experiences = [
     {
-      company: 'Jaytech (Client: Johnson Controls)',
-      role: 'QA Engineer',
-      period: 'Sept 2025 - Present',
+      company: 'Jaytech · Client: Johnson Controls · Pune',
+      role: 'QA Engineer (Automation)',
+      period: 'Sep 2025 - Present',
       current: true,
       highlights: [
-        'Performing end-to-end functional, regression, API, and cross-browser testing',
-        'Designed and executed 200+ test cases across UI, API, and integration workflows',
-        'Validated REST APIs using Postman, improving backend data accuracy',
-        'Spearheaded migration from Selenium to Playwright',
-        'Improved defect traceability through Azure DevOps'
+        'Migrated the regression suite from Selenium to Playwright (Python, Pytest) with the QA team, using Page Object Model and parallel workers to validate 700+ automated test cases against SQL reference data.',
+        'Built a Python RAG-based QA assistant on Claude with read-only MCP integrations for Azure DevOps and Playwright; it drafts test cases, Gherkin scenarios, and defect reports for human review, cutting authoring and reporting time by ~30–40%.',
+        'Designed and maintained 200+ risk-prioritized UI, API, and cross-product integration scenarios across 4+ products.',
+        'Automated REST API tests with Playwright and validated schema, authentication, negative, and boundary cases in Postman with SQL cross-checks.',
+        'Managed sprint quality end to end, from acceptance criteria and functional/regression/API/cross-browser execution to defect triage and go/no-go sign-off on 6+ CI/CD releases.',
+        'Established requirements-to-defect traceability and sprint quality dashboards in Azure DevOps; automated sprint notifications with Teams webhooks.'
       ],
-      technologies: ['Playwright', 'JavaScript', 'Python', 'CI/CD', 'GIT', 'Postman', 'Azure DevOps', 'REST API']
+      technologies: ['Playwright', 'Python', 'Pytest', 'SQL', 'MCP', 'Claude', 'RAG', 'Postman', 'Azure DevOps', 'Teams Webhooks']
     },
     {
-      company: 'Perficient India',
+      company: 'Perficient India · Client: Genentech · Pune',
       role: 'Automation Test Engineer',
-      period: 'May 2022 - Sept 2025',
+      period: 'May 2022 - Sep 2025',
       current: false,
       highlights: [
-        'Built scalable automation framework using Java, Selenium, TestNG, Maven, and Jenkins',
-        'Reduced manual regression effort by 40%',
-        'Managed and mentored a team of 5+ offshore QA engineers',
-        'Reduced onboarding time by ~50% through structured knowledge sharing',
-        'Improved defect resolution rate by 90% across 300+ JIRA tickets',
-        'Validated Adobe Analytics webVAS tags'
+        'Developed a hybrid (POM + data-driven) Selenium WebDriver/Java framework with TestNG, Cucumber (BDD), Maven, and Jenkins as a CI/CD quality gate, cutting manual regression effort by 40%.',
+        'Implemented REST API automation with REST Assured (Java), extending regression coverage beyond the UI.',
+        'Mentored junior QAs on a five-member team through onboarding documentation, coding standards, knowledge-sharing sessions, and 10+ Perficient tech-blog articles, cutting ramp-up time by ~50%.',
+        'Identified, triaged, and verified 300+ Jira defects with root-cause analysis; delivered cross-browser, cross-device, and accessibility coverage, including WCAG, screen-reader, and image-alt-text checks.',
+        'Executed weekly regression cycles, maintained a PractiTest repository with requirements traceability, and reported release risk.',
+        'Validated 250+ marketing emails and digital assets, plus Adobe Analytics tags across AEM templates using Omnibug.'
       ],
-      technologies: ['Java', 'Selenium', 'TestNG', 'Maven','BDD', 'Jenkins', 'SVN', 'Jira', 'Adobe Analytics', 'Postman', 'REST API', 'Excel']
+      technologies: ['Java', 'Selenium WebDriver', 'TestNG', 'Cucumber', 'Maven', 'Jenkins', 'REST Assured', 'Jira', 'PractiTest', 'AEM', 'Adobe Analytics', 'Omnibug']
     }
   ];
 
@@ -1036,7 +1041,7 @@ const ExperienceSection = () => {
             Professional <span className="gradient-text-animated">Journey</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Building quality solutions across enterprise domains including Healthcare, E-commerce, and Building Automation.
+            Quality engineering across building automation and healthcare/pharma, from test strategy through release sign-off.
           </p>
         </motion.div>
 
@@ -1115,39 +1120,56 @@ const SkillsSection = () => {
 
   const skillCategories = [
     {
-      title: 'Programming & Automation',
+      title: 'Automation & Languages',
       icon: HiCode,
       skills: [
-        { name: 'Java', level: 90, icon: FaJava },
-        { name: 'JavaScript', level: 85, icon: SiJavascript },
-        { name: 'Selenium', level: 95, icon: SiSelenium },
-        { name: 'Playwright', level: 88, icon: HiCode },
-        { name: 'TestNG', level: 92, icon: HiCog },
-        { name: 'Cucumber', level: 80, icon: SiCucumber }
+        'Playwright (Python)',
+        'Pytest',
+        'Selenium WebDriver (Java)',
+        'TestNG',
+        'Cucumber / Gherkin (BDD)',
+        'Page Object Model',
+        'Hybrid / Data-Driven Frameworks',
+        'Parallel Execution',
+        'Java',
+        'Python',
+        'SQL'
       ]
     },
     {
-      title: 'Tools & Platforms',
+      title: 'API, CI/CD & Tools',
       icon: HiCog,
       skills: [
-        { name: 'Jenkins', level: 85, icon: SiJenkins },
-        { name: 'Git', level: 90, icon: SiGit },
-        { name: 'Jira', level: 88, icon: SiJira },
-        { name: 'Azure DevOps', level: 82, icon: FaCloud },
-        { name: 'Postman', level: 90, icon: SiPostman },
-        { name: 'MySQL', level: 75, icon: SiMysql }
+        'REST Assured',
+        'Playwright API',
+        'Postman (Contract / Schema Validation)',
+        'Jenkins',
+        'Git / GitHub',
+        'Maven',
+        'Jira',
+        'PractiTest',
+        'Azure DevOps (Boards, Test Plans)'
       ]
     },
     {
-      title: 'Quality Engineering',
+      title: 'Quality, AI & Delivery',
       icon: HiShieldCheck,
       skills: [
-        { name: 'API Testing', level: 88, icon: FaServer },
-        { name: 'Cross-Browser Testing', level: 92, icon: HiGlobe },
-        { name: 'Accessibility Testing', level: 80, icon: FaUsers },
-        { name: 'Mobile Testing', level: 75, icon: HiDeviceMobile },
-        { name: 'CI/CD Pipelines', level: 85, icon: FaCloud },
-        { name: 'Database Testing', level: 78, icon: HiDatabase }
+        'Functional, Regression & Integration Testing',
+        'API Testing',
+        'Cross-Browser / Cross-Device Testing',
+        'Accessibility Testing',
+        'Risk-Based Testing',
+        'Shift-Left Testing',
+        'Claude (Anthropic)',
+        'Model Context Protocol (MCP)',
+        'RAG',
+        'LLM-Generated Test Cases & Gherkin',
+        'Agile / Scrum',
+        'STLC',
+        'Test Strategy',
+        'Requirements Traceability',
+        'Root-Cause Analysis (RCA)'
       ]
     }
   ];
@@ -1166,7 +1188,7 @@ const SkillsSection = () => {
             Technical <span className="gradient-text-animated">Expertise</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Proficient in modern testing tools and methodologies, continuously learning and adapting to new technologies.
+            Hands-on experience with the tools, testing methods, and AI-assisted QA workflows used across enterprise releases.
           </p>
         </motion.div>
 
@@ -1189,30 +1211,16 @@ const SkillsSection = () => {
                 <h3 className="text-xl font-bold">{category.title}</h3>
               </div>
 
-              <div className="space-y-6">
+              <div className="flex flex-wrap gap-3">
                 {category.skills.map((skill, skillIndex) => (
                   <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ delay: 0.5 + catIndex * 0.2 + skillIndex * 0.1 }}
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ delay: 0.3 + catIndex * 0.1 + skillIndex * 0.025 }}
+                    className="px-3 py-2 glass rounded-lg text-sm text-slate-300"
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-3">
-                        <skill.icon className="text-lg text-indigo-400" />
-                        <span className="font-medium">{skill.name}</span>
-                      </div>
-                      <span className="text-sm text-slate-400">{skill.level}%</span>
-                    </div>
-                    <div className="skill-bar">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={inView ? { width: `${skill.level}%` } : {}}
-                        transition={{ duration: 1.5, delay: 0.8 + skillIndex * 0.1 }}
-                        className="skill-bar-fill"
-                        style={{ boxShadow: '0 0 10px rgba(99, 102, 241, 0.3)' }}
-                      />
-                    </div>
+                    {skill}
                   </motion.div>
                 ))}
               </div>
@@ -1227,9 +1235,17 @@ const SkillsSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mt-16 glass rounded-3xl p-8"
         >
-          <h3 className="text-xl font-bold mb-6 text-center">Domain Expertise & Methodologies</h3>
+          <h3 className="text-xl font-bold mb-6 text-center">Domain Expertise & Exploring</h3>
           <div className="flex flex-wrap justify-center gap-3">
-            {['Agile', 'Scrum', 'SDLC', 'STLC', 'BDD', 'POM', 'Data-Driven', 'Healthcare', 'E-commerce', 'HVAC', 'AEM', 'Industrial Systems'].map((skill, i) => (
+            {[
+              'Building Automation / HVAC',
+              'Healthcare & Pharma',
+              'Adobe Experience Manager (AEM)',
+              'Adobe Analytics',
+              'GitHub Actions',
+              'AI Agents',
+              'LLM Evaluation (Evals)'
+            ].map((skill, i) => (
               <motion.span
                 key={skill}
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -1256,30 +1272,43 @@ const ProjectsSection = () => {
     {
       title: 'Building Management Systems',
       company: 'Johnson Controls',
-      description: 'Quality validation of enterprise-scale building automation platforms spanning 4+ interconnected products with complex system workflows.',
+      description: 'Regression and cross-product quality engineering for building automation products, with 4+ products and SQL-backed reference data.',
       highlights: [
-        'Automated regression test cases using Playwright (JavaScript)',
-        'Spearheaded Selenium-to-Playwright migration',
-        'Contributed to CI/CD releases within Agile/Scrum environments',
-        'Cross-functional collaboration for enterprise-scale deployments'
+        'Migrated Selenium regression coverage to Playwright with Python and Pytest',
+        'Validated 700+ automated test cases across product configurations',
+        'Designed 200+ risk-prioritized UI, API, and integration scenarios',
+        'Supported go/no-go sign-off on 6+ CI/CD releases'
       ],
       icon: FaServer,
       color: 'from-blue-500 to-cyan-500',
-      tags: ['Playwright', 'JavaScript', 'REST API', 'Azure DevOps', 'Agile']
+      tags: ['Playwright', 'Python', 'Pytest', 'SQL', 'Azure DevOps']
     },
     {
       title: 'Genentech Healthcare',
       company: 'Perficient India',
-      description: 'Quality engineering for a large-scale healthcare website operating under compliance-driven environment with focus on reliability and user experience.',
+      description: 'Healthcare and pharma quality engineering for customer-facing pages, AEM templates, marketing emails, and digital assets.',
       highlights: [
-        'Ensured 99% cross-browser compatibility',
-        'Validated 250+ marketing emails and digital assets',
-        'Leveraged Prompt Engineering for test data generation',
-        'Reduced manual test preparation time by 25%'
+        'Built a hybrid Selenium WebDriver / Java framework with TestNG and Cucumber',
+        'Reduced manual regression effort by 40% using a Jenkins CI/CD quality gate',
+        'Verified 300+ Jira defects and delivered accessibility coverage',
+        'Validated 250+ marketing emails, digital assets, and Adobe Analytics tags'
       ],
       icon: FaHospital,
       color: 'from-green-500 to-emerald-500',
-      tags: ['Selenium', 'Java', 'Accessibility', 'Compliance', 'Analytics']
+      tags: ['Selenium', 'Java', 'TestNG', 'Jenkins', 'AEM', 'Adobe Analytics']
+    },
+    {
+      title: 'Claude + MCP QA Assistant',
+      company: 'Johnson Controls engagement',
+      description: 'A Python RAG-based QA assistant built with Claude and read-only Model Context Protocol integrations for Azure DevOps and Playwright.',
+      highlights: [
+        'Drafts test cases, Gherkin scenarios, and defect reports for human review',
+        'Uses read-only integrations to support the QA workflow',
+        'Cuts test-authoring and reporting time by approximately 30–40%'
+      ],
+      icon: HiSparkles,
+      color: 'from-purple-500 to-pink-500',
+      tags: ['Python', 'Claude', 'MCP', 'RAG', 'Azure DevOps', 'Playwright']
     }
   ];
 
@@ -1364,11 +1393,14 @@ const CertificationsSection = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   const certifications = [
-    { name: 'ISTQB Certified Tester', issuer: 'Foundation Level', icon: HiBadgeCheck, color: 'from-amber-500 to-orange-500' },
-    { name: 'Scrum Foundation Professional', issuer: 'SFPC', icon: FaCertificate, color: 'from-blue-500 to-indigo-500' },
-    { name: 'Postman API Testing', issuer: 'Certification', icon: SiPostman, color: 'from-orange-500 to-red-500' },
-    { name: 'LambdaTest Automation', issuer: 'Testing Certification', icon: FaRocket, color: 'from-purple-500 to-pink-500' },
-    { name: 'Prompt Engineering', issuer: 'OpenAI', icon: HiSparkles, color: 'from-green-500 to-teal-500' }
+    { name: 'ISTQB Certified Tester', issuer: 'Foundation Level (CTFL)', icon: HiBadgeCheck, color: 'from-amber-500 to-orange-500' },
+    { name: 'Postman API Testing', issuer: 'Course', icon: SiPostman, color: 'from-orange-500 to-red-500' },
+    { name: 'Scrum Foundation Professional Certificate', issuer: 'SFPC · Course', icon: FaCertificate, color: 'from-blue-500 to-indigo-500' },
+    { name: 'LambdaTest Automation Testing', issuer: 'Course', icon: FaRocket, color: 'from-purple-500 to-pink-500' },
+    { name: 'Generative AI', issuer: 'IBM · Course', icon: HiSparkles, color: 'from-green-500 to-teal-500' },
+    { name: 'Prompt Engineering', issuer: 'Oracle · Course', icon: HiSparkles, color: 'from-cyan-500 to-blue-500' },
+    { name: 'Agentic AI', issuer: 'In progress', icon: HiSparkles, color: 'from-fuchsia-500 to-purple-500' },
+    { name: 'Introduction to MCP', issuer: 'Anthropic · In progress', icon: HiCode, color: 'from-slate-500 to-indigo-500' }
   ];
 
   return (
@@ -1380,12 +1412,12 @@ const CertificationsSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-indigo-400 font-medium tracking-wider uppercase text-sm">Certifications</span>
+          <span className="text-indigo-400 font-medium tracking-wider uppercase text-sm">Certifications & Courses</span>
           <h2 className="text-4xl lg:text-5xl font-bold mt-4 mb-6">
-            Professional <span className="gradient-text-animated">Credentials</span>
+            Professional <span className="gradient-text-animated">Learning</span>
           </h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            Continuously investing in professional development and industry certifications.
+            ISTQB CTFL certified, with additional completed and in-progress learning in API testing, AI, and automation.
           </p>
         </motion.div>
 
@@ -1420,19 +1452,12 @@ const CertificationsSection = () => {
           className="mt-12 glass rounded-3xl p-8"
         >
           <h3 className="text-xl font-bold mb-6 text-center">Education</h3>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+          <div className="flex items-center justify-center">
             <div className="text-center">
               <HiAcademicCap className="text-4xl text-indigo-400 mx-auto mb-3" />
               <h4 className="font-bold">Bachelor of Engineering</h4>
               <p className="text-slate-400">Sant Gadge Baba Amravati University</p>
-              <p className="text-sm text-slate-500 mt-1">2019 - 2022</p>
-            </div>
-            <div className="hidden md:block w-px h-16 bg-slate-700" />
-            <div className="text-center">
-              <HiAcademicCap className="text-4xl text-purple-400 mx-auto mb-3" />
-              <h4 className="font-bold">Diploma in Engineering</h4>
-              <p className="text-slate-400">MSBTE Mumbai</p>
-              <p className="text-sm text-slate-500 mt-1">2016 - 2019</p>
+              <p className="text-sm text-slate-500 mt-1">2022</p>
             </div>
           </div>
         </motion.div>
@@ -1966,9 +1991,9 @@ const ContactSection = () => {
   };
 
   const contactInfo = [
-    { icon: HiMail, label: 'Email', value: 'Spuri4867@gmail.com', href: 'mailto:Spuri4867@gmail.com' },
+    { icon: HiMail, label: 'Email', value: 'spuri4867@gmail.com', href: 'mailto:spuri4867@gmail.com' },
     { icon: HiPhone, label: 'Phone', value: '+91-7620231894', href: 'tel:+917620231894' },
-    { icon: HiLocationMarker, label: 'Location', value: 'Pune, Maharashtra', href: '#' },
+    { icon: HiLocationMarker, label: 'Location', value: 'Pune, India', href: '#' },
     { icon: FaLinkedin, label: 'LinkedIn', value: 'Connect', href: 'https://www.linkedin.com/in/shubhampuri07' }
   ];
 
@@ -2134,7 +2159,7 @@ const Footer = () => (
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-2xl font-bold gradient-text-animated">SP</div>
         <p className="text-slate-500 text-sm">
-          © 2024 Shubham Puri. Crafted with passion for quality.
+          © {new Date().getFullYear()} Shubham Puri. Crafted with passion for quality.
         </p>
         <div className="flex items-center gap-3">
           {SOCIAL_LINKS.map((link) => (
